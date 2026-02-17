@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- No external package dependencies; shared abstractions only -->
+
+</Project>

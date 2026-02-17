@@ -1,0 +1,17 @@
+<Solution>
+  <Folder Name="/src/Host/">
+    <Project Path="src/Host/ModularMonolith.Api/ModularMonolith.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/ModularMonolith.SharedKernel/ModularMonolith.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/ModularMonolith.Modules.Identity/ModularMonolith.Modules.Identity.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Catalog/">
+    <Project Path="src/Modules/Catalog/ModularMonolith.Modules.Catalog/ModularMonolith.Modules.Catalog.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/Orders/">
+    <Project Path="src/Modules/Orders/ModularMonolith.Modules.Orders/ModularMonolith.Modules.Orders.csproj" />
+  </Folder>
+</Solution>
