@@ -1,5 +1,6 @@
 using FastEndpoints;
 using FluentValidation;
+using ModularMonolith.Infrastructure.Rest.Endpoints;
 using ModularMonolith.Modules.Orders.Data;
 using ModularMonolith.Modules.Orders.Domain;
 using Order = ModularMonolith.Modules.Orders.Domain.Order;
@@ -45,24 +46,13 @@ public sealed class PlaceOrderValidator : Validator<PlaceOrderRequest>
     }
 }
 
-public sealed class PlaceOrderEndpoint : Endpoint<PlaceOrderRequest, PlaceOrderResponse>
+public sealed class PlaceOrderEndpoint : AutoConfiguredEndpoint<PlaceOrderRequest, PlaceOrderResponse>
 {
     private readonly IOrderRepository _repository;
 
     public PlaceOrderEndpoint(IOrderRepository repository)
     {
         _repository = repository;
-    }
-
-    public override void Configure()
-    {
-        Post("/api/orders");
-        AllowAnonymous();
-        Summary(s =>
-        {
-            s.Summary = "Place a new order";
-            s.Description = "Creates a new order in the Orders module.";
-        });
     }
 
     public override async Task HandleAsync(PlaceOrderRequest req, CancellationToken ct)

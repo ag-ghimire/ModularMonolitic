@@ -1,4 +1,4 @@
-using FastEndpoints;
+using ModularMonolith.Infrastructure.Rest.Endpoints;
 using ModularMonolith.Modules.Catalog.Data;
 
 namespace ModularMonolith.Modules.Catalog.Features.GetProduct;
@@ -19,24 +19,13 @@ public sealed class GetProductResponse
     public DateTime CreatedAt { get; init; }
 }
 
-public sealed class GetProductEndpoint : Endpoint<GetProductRequest, GetProductResponse>
+public sealed class GetProductEndpoint : AutoConfiguredEndpoint<GetProductRequest, GetProductResponse>
 {
     private readonly IProductRepository _repository;
 
     public GetProductEndpoint(IProductRepository repository)
     {
         _repository = repository;
-    }
-
-    public override void Configure()
-    {
-        Get("/api/catalog/products/{Id}");
-        AllowAnonymous();
-        Summary(s =>
-        {
-            s.Summary = "Get a product by ID";
-            s.Description = "Retrieves a single product from the Catalog module.";
-        });
     }
 
     public override async Task HandleAsync(GetProductRequest req, CancellationToken ct)

@@ -1,4 +1,5 @@
 <Solution>
+  <Folder Name="/src/" />
   <Folder Name="/src/Host/">
     <Project Path="src/Host/ModularMonolith.Api/ModularMonolith.Api.csproj" />
   </Folder>
@@ -8,6 +9,10 @@
   <Folder Name="/src/Modules/Identity/">
     <Project Path="src/Modules/Identity/ModularMonolith.Modules.Identity/ModularMonolith.Modules.Identity.csproj" />
   </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <Project Path="src/Infrastructure/ModularMonolith.Infrastructure.Rest/ModularMonolith.Infrastructure.Rest.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
   <Folder Name="/src/Modules/Catalog/">
     <Project Path="src/Modules/Catalog/ModularMonolith.Modules.Catalog/ModularMonolith.Modules.Catalog.csproj" />
   </Folder>

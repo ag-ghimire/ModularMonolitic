@@ -1,19 +1,20 @@
-using FastEndpoints;
 using FastEndpoints.Swagger;
+using ModularMonolith.Infrastructure.Rest.Extensions;
 using ModularMonolith.Modules.Catalog;
 using ModularMonolith.Modules.Identity;
 using ModularMonolith.Modules.Orders;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// 1. Endpoint discovery via source generator — each module assembly exposes a
+// 1. Register auto-configured endpoints with convention-based routing
+builder.Services.AddAutoConfiguredFastEndpoints();
+
+// 2. Endpoint discovery via source generator — each module assembly exposes a
 //    compile-time DiscoveredTypes.All array, eliminating runtime assembly scanning.
-builder.Services.AddFastEndpoints(o =>
-{
-    o.SourceGeneratorDiscoveredTypes.AddRange(ModularMonolith.Modules.Identity.DiscoveredTypes.All);
-    o.SourceGeneratorDiscoveredTypes.AddRange(ModularMonolith.Modules.Catalog.DiscoveredTypes.All);
-    o.SourceGeneratorDiscoveredTypes.AddRange(ModularMonolith.Modules.Orders.DiscoveredTypes.All);
-});
+builder.Services.AddSourceGeneratedEndpoints(
+    typeof(ModularMonolith.Modules.Identity.DiscoveredTypes),
+    typeof(ModularMonolith.Modules.Catalog.DiscoveredTypes),
+    typeof(ModularMonolith.Modules.Orders.DiscoveredTypes));
 
 // Swagger/OpenAPI documentation via NSwag
 builder.Services.SwaggerDocument(o =>
@@ -36,12 +37,9 @@ builder.Services
 
 var app = builder.Build();
 
-// 3. Reflection cache via source generator — avoids runtime expression compilation
-//    by using pre-generated AddFrom{Assembly}() extension methods.
-app.UseFastEndpoints(cfg =>
+// 3. Use FastEndpoints with reflection caching
+app.UseFastEndpointsWithReflectionCache(cfg =>
 {
-    cfg.Serializer.Options.PropertyNamingPolicy = System.Text.Json.JsonNamingPolicy.CamelCase;
-
     cfg.Binding.ReflectionCache
         .AddFromModularMonolithModulesIdentity()
         .AddFromModularMonolithModulesCatalog()

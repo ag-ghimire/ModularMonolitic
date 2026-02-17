@@ -1,4 +1,4 @@
-using FastEndpoints;
+using ModularMonolith.Infrastructure.Rest.Endpoints;
 using ModularMonolith.Modules.Orders.Data;
 
 namespace ModularMonolith.Modules.Orders.Features.GetOrder;
@@ -26,24 +26,13 @@ public sealed class OrderItemDto
     public decimal UnitPrice { get; init; }
 }
 
-public sealed class GetOrderEndpoint : Endpoint<GetOrderRequest, GetOrderResponse>
+public sealed class GetOrderEndpoint : AutoConfiguredEndpoint<GetOrderRequest, GetOrderResponse>
 {
     private readonly IOrderRepository _repository;
 
     public GetOrderEndpoint(IOrderRepository repository)
     {
         _repository = repository;
-    }
-
-    public override void Configure()
-    {
-        Get("/api/orders/{Id}");
-        AllowAnonymous();
-        Summary(s =>
-        {
-            s.Summary = "Get an order by ID";
-            s.Description = "Retrieves a single order from the Orders module.";
-        });
     }
 
     public override async Task HandleAsync(GetOrderRequest req, CancellationToken ct)

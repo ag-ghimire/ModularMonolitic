@@ -1,27 +1,16 @@
-using FastEndpoints;
+using ModularMonolith.Infrastructure.Rest.Endpoints;
 using ModularMonolith.Modules.Identity.Data;
 using ModularMonolith.Modules.Identity.Domain;
 
 namespace ModularMonolith.Modules.Identity.Features.RegisterUser;
 
-public sealed class RegisterUserEndpoint : Endpoint<RegisterUserRequest, RegisterUserResponse>
+public sealed class RegisterUserEndpoint : AutoConfiguredEndpoint<RegisterUserRequest, RegisterUserResponse>
 {
     private readonly IUserRepository _repository;
 
     public RegisterUserEndpoint(IUserRepository repository)
     {
         _repository = repository;
-    }
-
-    public override void Configure()
-    {
-        Post("/api/identity/users");
-        AllowAnonymous();
-        Summary(s =>
-        {
-            s.Summary = "Register a new user";
-            s.Description = "Creates a new user account in the Identity module.";
-        });
     }
 
     public override async Task HandleAsync(RegisterUserRequest req, CancellationToken ct)

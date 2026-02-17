@@ -1,5 +1,6 @@
 using FastEndpoints;
 using FluentValidation;
+using ModularMonolith.Infrastructure.Rest.Endpoints;
 using ModularMonolith.Modules.Catalog.Data;
 using ModularMonolith.Modules.Catalog.Domain;
 
@@ -34,24 +35,13 @@ public sealed class CreateProductValidator : Validator<CreateProductRequest>
     }
 }
 
-public sealed class CreateProductEndpoint : Endpoint<CreateProductRequest, CreateProductResponse>
+public sealed class CreateProductEndpoint : AutoConfiguredEndpoint<CreateProductRequest, CreateProductResponse>
 {
     private readonly IProductRepository _repository;
 
     public CreateProductEndpoint(IProductRepository repository)
     {
         _repository = repository;
-    }
-
-    public override void Configure()
-    {
-        Post("/api/catalog/products");
-        AllowAnonymous();
-        Summary(s =>
-        {
-            s.Summary = "Create a new product";
-            s.Description = "Adds a new product to the Catalog module.";
-        });
     }
 
     public override async Task HandleAsync(CreateProductRequest req, CancellationToken ct)

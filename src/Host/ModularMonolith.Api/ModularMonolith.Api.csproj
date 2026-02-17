@@ -6,6 +6,11 @@
     <PackageReference Include="FastEndpoints.Swagger" />
   </ItemGroup>
 
+  <!-- Infrastructure reference — REST endpoint auto-configuration -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\Infrastructure\ModularMonolith.Infrastructure.Rest\ModularMonolith.Infrastructure.Rest.csproj" />
+  </ItemGroup>
+
   <!-- Module references — each module is a separate assembly discovered by the source generator -->
   <ItemGroup>
     <ProjectReference Include="..\..\Shared\ModularMonolith.SharedKernel\ModularMonolith.SharedKernel.csproj" />
