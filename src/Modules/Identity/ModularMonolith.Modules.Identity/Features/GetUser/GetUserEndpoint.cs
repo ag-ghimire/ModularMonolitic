@@ -1,26 +1,15 @@
-using FastEndpoints;
+using ModularMonolith.Infrastructure.Rest.Endpoints;
 using ModularMonolith.Modules.Identity.Data;
 
 namespace ModularMonolith.Modules.Identity.Features.GetUser;
 
-public sealed class GetUserEndpoint : Endpoint<GetUserRequest, GetUserResponse>
+public sealed class GetUserEndpoint : AutoConfiguredEndpoint<GetUserRequest, GetUserResponse>
 {
     private readonly IUserRepository _repository;
 
     public GetUserEndpoint(IUserRepository repository)
     {
         _repository = repository;
-    }
-
-    public override void Configure()
-    {
-        Get("/api/identity/users/{Id}");
-        AllowAnonymous();
-        Summary(s =>
-        {
-            s.Summary = "Get a user by ID";
-            s.Description = "Retrieves a user from the Identity module by their unique ID.";
-        });
     }
 
     public override async Task HandleAsync(GetUserRequest req, CancellationToken ct)

@@ -6,6 +6,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\..\Infrastructure\ModularMonolith.Infrastructure.Rest\ModularMonolith.Infrastructure.Rest.csproj" />
     <ProjectReference Include="..\..\..\Shared\ModularMonolith.SharedKernel\ModularMonolith.SharedKernel.csproj" />
   </ItemGroup>
 

@@ -1,4 +1,4 @@
-using FastEndpoints;
+using ModularMonolith.Infrastructure.Rest.Endpoints;
 using ModularMonolith.Modules.Identity.Data;
 
 namespace ModularMonolith.Modules.Identity.Features.ListUsers;
@@ -16,24 +16,13 @@ public sealed class UserDto
     public string FullName { get; init; } = string.Empty;
 }
 
-public sealed class ListUsersEndpoint : EndpointWithoutRequest<ListUsersResponse>
+public sealed class ListUsersEndpoint : AutoConfiguredEndpointWithoutRequest<ListUsersResponse>
 {
     private readonly IUserRepository _repository;
 
     public ListUsersEndpoint(IUserRepository repository)
     {
         _repository = repository;
-    }
-
-    public override void Configure()
-    {
-        Get("/api/identity/users");
-        AllowAnonymous();
-        Summary(s =>
-        {
-            s.Summary = "List all users";
-            s.Description = "Returns all registered users from the Identity module.";
-        });
     }
 
     public override async Task HandleAsync(CancellationToken ct)
